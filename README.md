@@ -30,6 +30,17 @@ A Basic Document Question Answering RAG application built from scratch for learn
 
 **Installed versions**: pymupdf 1.28.2, sentence-transformers 6.1.0, chromadb, openai, streamlit 1.67.0, python-dotenv 1.2.4
 
+## Security Review Status
+
+A security review identified issues that should be addressed before exposing this learning app to multiple or untrusted users:
+
+- Uploaded filenames are used to construct filesystem paths; uploads need server-generated names and path-containment checks.
+- Ingestion resets a shared ChromaDB collection, so users are not currently isolated from one another's documents.
+- Retrieved PDF text is untrusted input and may contain prompt-injection instructions.
+- The app has no authenticated user identity or per-user usage quota. The approved target is 20 paid LLM questions per authenticated user per UTC day, with a separate ingestion guard.
+
+These are documented findings and planned safeguards, not completed code changes. See [Security Considerations](docs/17-security-considerations.md), [Prompt Engineering](docs/12-prompt-engineering.md), and [Future Improvements](docs/24-future-improvements.md). Do not treat the current app as safe for untrusted multi-user deployment.
+
 ## High-Level Architecture
 
 ```mermaid
@@ -218,6 +229,7 @@ All project documentation is in the `docs/` folder. Files are organized by phase
 
 ## Future Improvements
 
+- Address the security review findings before untrusted multi-user deployment; see [24 — Future Improvements](docs/24-future-improvements.md).
 - Hybrid search (BM25 + vector)
 - Reranking
 - Metadata filtering
